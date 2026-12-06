@@ -176,7 +176,7 @@
   var grid = $('#menuGrid');
   if (grid) {
     var cur = 'all', q = '', tabs = $('#menuTabs');
-    tabs.innerHTML = CATS.map(function (c, i) { return '<button class="tab" role="tab" aria-selected="' + (i === 0) + '" data-c="' + c[0] + '">' + c[1] + '</button>'; }).join('');
+    if (tabs) tabs.innerHTML = CATS.map(function (c, i) { return '<button class="tab" role="tab" aria-selected="' + (i === 0) + '" data-c="' + c[0] + '">' + c[1] + '</button>'; }).join('');
     var draw = function (first) {
       var list = MENU.filter(function (m) { return (cur === 'all' || m.c === cur) && (!q || (m.n + ' ' + m.d).toLowerCase().indexOf(q) > -1); });
       grid.innerHTML = list.map(card).join('');
@@ -186,13 +186,13 @@
       if (animate && !first) G.from($$('.mcard', grid), { y: 40, opacity: 0, scale: .94, duration: .6, stagger: .04, ease: 'power3.out', clearProps: 'transform,opacity' });
       else if (animate) G.from($$('.mcard', grid), { y: 50, opacity: 0, duration: .8, stagger: .05, ease: 'power3.out', delay: .9, clearProps: 'transform,opacity' });
     };
-    tabs.addEventListener('click', function (e) {
+    if (tabs) tabs.addEventListener('click', function (e) {
       var b = e.target.closest('.tab'); if (!b) return; cur = b.dataset.c;
       $$('.tab', tabs).forEach(function (t) { t.setAttribute('aria-selected', t === b); }); draw();
     });
-    $('#menuSearch').addEventListener('input', function (e) { q = e.target.value.trim().toLowerCase(); draw(); });
+    if ($('#menuSearch')) $('#menuSearch').addEventListener('input', function (e) { q = e.target.value.trim().toLowerCase(); draw(); });
     var hash = location.hash.replace('#', '');
-    if (CATS.some(function (c) { return c[0] === hash; })) { cur = hash; $$('.tab', tabs).forEach(function (t) { t.setAttribute('aria-selected', t.dataset.c === cur); }); }
+    if (tabs && CATS.some(function (c) { return c[0] === hash; })) { cur = hash; $$('.tab', tabs).forEach(function (t) { t.setAttribute('aria-selected', t.dataset.c === cur); }); }
     draw(true);
   }
 

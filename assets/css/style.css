@@ -342,3 +342,14 @@ footer.site{background:var(--dark);color:#bdb8a6;padding:70px 0 0;position:relat
 @media print{header.site,.fab,.cta-band,.curtain,.mmenu{display:none}}
 footer.site{border-top:1px solid #322e22}
 @media(max-width:760px){.banner h1,.banner .lead{padding-right:96px}.banner .bp.a{width:120px;right:-22px;bottom:16px}}
+
+/* --- Nov 2026 updates --- */
+.hero{position:relative}
+.hero::before{content:'';position:absolute;inset:0;background:url(../img/p12.jpg) center/cover no-repeat;opacity:.08;pointer-events:none;z-index:0}
+.hero .wrap{position:relative;z-index:1}
+footer.site li.social{display:flex;gap:10px;margin-top:6px}
+footer.site li.social a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff;transition:background .25s,transform .25s}
+footer.site li.social a:hover{background:var(--y);color:var(--ink);transform:translateY(-2px)}
+footer.site li.social svg{width:20px;height:20px}
+.fab .wa{background:#25D366;color:#fff}
+.fab .wa svg{width:26px;height:26px}
